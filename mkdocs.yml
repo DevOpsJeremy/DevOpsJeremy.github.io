@@ -9,7 +9,7 @@ nav:
   - Blog:
       - blog/index.md
       - blog/tags.md
-  - Documentation: documentation/
+  - Projects: projects/
   - Other:
       - other/index.md
       - other/Photography/index.md
