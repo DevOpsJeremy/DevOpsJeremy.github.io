@@ -9,7 +9,7 @@ nav:
   - Blog:
       - blog/index.md
       - blog/tags.md
-  - Documentation: documentation/
+  - Projects: projects/
   - Other:
       - other/index.md
       - other/Photography/index.md
@@ -173,3 +173,4 @@ markdown_extensions:
 
 extra_css:
   - assets/stylesheets/custom.css
+
