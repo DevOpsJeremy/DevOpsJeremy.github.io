@@ -89,12 +89,12 @@ plugins:
   - blog:
       blog_toc: true
       pagination_per_page: 10
-  #- tags:
-  #    listings_map:
-  #      tech:
-  #        include: !!python/name:custom_hooks.tags.tech
-  #      photography:
-  #        include: !!python/name:custom_hooks.tags.photography
+  - tags:
+      listings_map:
+        tech:
+          include: !!python/name:custom_hooks.tags.tech
+        photography:
+          include: !!python/name:custom_hooks.tags.photography
   - include_dir_to_nav
   - markdownextradata: {}
   - rss:
