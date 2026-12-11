@@ -13,3 +13,5 @@ mkdocs-glightbox
 mkdocs-redirects
 pyyaml
 pillow
+-e .
+
