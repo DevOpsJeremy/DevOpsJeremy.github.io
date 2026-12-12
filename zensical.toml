@@ -108,6 +108,8 @@ as_update = "date.updated"
 module_name = "hooks/macros"
 
 [project.plugins.markdownextradata]
+[project.plugins.git-authors]
+[project.plugins.glightbox]
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
