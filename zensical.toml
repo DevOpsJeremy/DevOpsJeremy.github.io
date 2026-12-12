@@ -100,9 +100,10 @@ pagination_per_page = 10
 
 [project.plugins.rss]
 match_path = "blog/posts/.*"
-[project.plugins.rss.date_from_meta]
-as_creation = "date.created"
-as_update = "date.updated"
+date_from_meta = {
+  "as_creation" = "date.created",
+  "as_update" = "date.updated"
+}
 
 [project.plugins.macros]
 module_name = "hooks/macros"
