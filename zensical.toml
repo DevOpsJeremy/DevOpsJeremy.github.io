@@ -110,6 +110,7 @@ module_name = "hooks/macros"
 [project.plugins.markdownextradata]
 [project.plugins.git-authors]
 [project.plugins.glightbox]
+[project.plugins.git-revision-date-localized]
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
