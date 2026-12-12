@@ -3,7 +3,8 @@ on:
   push:
     paths: &paths
       - docs/**
-      - mkdocs.yml
+      - zensical.toml
+      - .github/workflows/docs.yml
   pull_request:
     paths: *paths
 permissions:
