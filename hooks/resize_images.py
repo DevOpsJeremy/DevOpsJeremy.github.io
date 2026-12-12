@@ -3,78 +3,121 @@ from itertools import chain
 from PIL import Image
 import hashlib
 import logging
+import argparse
 from os import makedirs
-from os.path import relpath, abspath, join
+from os.path import relpath, join
 
-from mkdocs.plugins import BasePlugin
-from mkdocs.config import config_options
+log: logging.Logger = logging.getLogger(__name__)
 
-log: logging.Logger = logging.getLogger("mkdocs")
 
-config_scheme = (
-	('size', config_options.Type(list, default=(800, 600), required=False)),
-	('source-dir', config_options.Type(str, default='assets-large', required=False)),
-	('target-dir', config_options.Type(str, default='assets', required=False)),
-	('extensions', config_options.Type(list, default=['.jpg', '.jpeg', '.png', '.gif', '.svg'], required=False)),
-	('enable_cache', config_options.Type(bool, default=True, required=False)),
-	('debug', config_options.Type(bool, default=False, required=False)),
-)
+def get_file_hash(filepath):
+	"""Generate MD5 hash of a file."""
+	with open(filepath, "rb") as f:
+		bytes = f.read()
+		readable_hash = hashlib.md5(bytes).hexdigest()
+	return readable_hash
 
-def on_files(self, files, config):
-	base_dir = Path(config['docs_dir'])
-	for source_dir in base_dir.rglob(self.config['source-dir']):
-		content_changed = False
-		target_dir = Path(
-			join(
-				config.site_dir,
-				relpath(source_dir.parent, config.docs_dir),
-				self.config["target-dir"]
-			)
-		)
-		makedirs(target_dir, exist_ok=True)
 
-		hash_file_path = source_dir / '.resize-hash'
-		existing_hashes = self.get_existing_hashes(hash_file_path)
+def get_existing_hashes(hash_file_path):
+	"""Read existing hashes from cache file."""
+	hash_file_path = Path(hash_file_path)
+	if hash_file_path.exists():
+		with open(hash_file_path, 'r') as file:
+			return file.read().splitlines()
+	return []
 
-		for ext in self.config['extensions']:
-			for file in chain(source_dir.glob(f'*{ext.lower()}'), source_dir.glob(f'*{ext.upper()}')):
-				file_hash = self.get_file_hash(file)
-				if not self.config['enable_cache'] or file_hash not in existing_hashes:
-					content_changed = True
-					self.resize_image(file, target_dir)
-					if self.config['debug']:
-						log.info(f'Resized image {file} to {target_dir}')
-					existing_hashes.append(file_hash)
 
-		if content_changed:
-			self.write_hashes(existing_hashes, hash_file_path)
+def write_hashes(hashes, hash_file_path):
+	"""Write hashes to cache file."""
+	hash_file_path = Path(hash_file_path)
+	with open(hash_file_path, 'w') as file:
+		for hash in hashes:
+			file.write(f'{hash}\n')
 
-	log.info(f'Resized images from `{self.config["source-dir"]}` to `{self.config["target-dir"]} with size {self.config["size"]}`')
-	return files
 
-def resize_image(self, file, target_dir):
+def resize_image(file, target_dir, size):
+	"""Resize image to specified dimensions and save to target directory."""
 	try:
 		with Image.open(file) as img:
-			tuple_size = tuple(self.config['size'])
+			tuple_size = tuple(size)
 			img.thumbnail(tuple_size)
 			base_filename = file.name
 			img.save(target_dir / base_filename)
 	except Exception as e:
 		log.error(f'Error resizing image {file}: {e}')
 
-def get_file_hash(self, filepath):
-	with open(filepath, "rb") as f:
-		bytes = f.read()
-		readable_hash = hashlib.md5(bytes).hexdigest()
-	return readable_hash
 
-def get_existing_hashes(self, hash_file_path):
-	if hash_file_path.exists():
-		with open(hash_file_path, 'r') as file:
-			return file.read().splitlines()
-	return []
+def process_images(docs_dir, site_dir, source_dir_name, target_dir_name, size, 
+                   extensions, enable_cache=True, debug=False):
+	"""Process and resize images in source directories."""
+	base_dir = Path(docs_dir)
+	for source_dir in base_dir.rglob(source_dir_name):
+		content_changed = False
+		target_dir = Path(
+			join(
+				site_dir,
+				relpath(source_dir.parent, docs_dir),
+				target_dir_name
+			)
+		)
+		makedirs(target_dir, exist_ok=True)
 
-def write_hashes(self, hashes, hash_file_path):
-	with open(hash_file_path, 'w') as file:
-		for hash in hashes:
-			file.write(f'{hash}\n')
+		hash_file_path = source_dir / '.resize-hash'
+		existing_hashes = get_existing_hashes(hash_file_path)
+
+		for ext in extensions:
+			for file in chain(source_dir.glob(f'*{ext.lower()}'), source_dir.glob(f'*{ext.upper()}')):
+				file_hash = get_file_hash(file)
+				if not enable_cache or file_hash not in existing_hashes:
+					content_changed = True
+					resize_image(file, target_dir, size)
+					if debug:
+						log.info(f'Resized image {file} to {target_dir}')
+					existing_hashes.append(file_hash)
+
+		if content_changed:
+			write_hashes(existing_hashes, hash_file_path)
+
+	log.info(f'Resized images from `{source_dir_name}` to `{target_dir_name}` with size {size}')
+
+
+def main():
+	"""Command-line interface for image resizing."""
+	parser = argparse.ArgumentParser(description='Resize images in documentation')
+	parser.add_argument('--docs-dir', required=True, help='Path to documentation source directory')
+	parser.add_argument('--site-dir', required=True, help='Path to documentation build output directory')
+	parser.add_argument('--source-dir', default='assets-large', 
+	                    help='Source subdirectory name containing large images (default: assets-large)')
+	parser.add_argument('--target-dir', default='assets', 
+	                    help='Target subdirectory name for resized images (default: assets)')
+	parser.add_argument('--size', nargs=2, type=int, default=[800, 600], 
+	                    help='Target image dimensions: width height (default: 800 600)')
+	parser.add_argument('--extensions', nargs='+', 
+	                    default=['.jpg', '.jpeg', '.png', '.gif', '.svg'],
+	                    help='Image file extensions to process (default: .jpg .jpeg .png .gif .svg)')
+	parser.add_argument('--no-cache', action='store_true', 
+	                    help='Disable caching (process all images regardless of hash)')
+	parser.add_argument('--debug', action='store_true', 
+	                    help='Enable debug logging')
+
+	args = parser.parse_args()
+
+	if args.debug:
+		logging.basicConfig(level=logging.DEBUG)
+	else:
+		logging.basicConfig(level=logging.INFO)
+
+	process_images(
+		docs_dir=args.docs_dir,
+		site_dir=args.site_dir,
+		source_dir_name=args.source_dir,
+		target_dir_name=args.target_dir,
+		size=args.size,
+		extensions=args.extensions,
+		enable_cache=not args.no_cache,
+		debug=args.debug
+	)
+
+
+if __name__ == '__main__':
+	main()
