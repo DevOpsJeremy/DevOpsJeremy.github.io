@@ -102,7 +102,12 @@ pagination_per_page = 10
 match_path = "blog/posts/.*"
 [project.plugins.rss.date_from_meta]
 as_creation = "date.created"
-as_updated = "date.updated"
+as_update = "date.updated"
+
+[project.plugins.macros]
+module_name = "hooks/macros"
+
+[project.plugins.markdownextradata]
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]

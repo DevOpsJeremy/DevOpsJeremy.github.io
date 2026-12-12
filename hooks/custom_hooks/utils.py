@@ -9,7 +9,7 @@ def get_metadata(file):
 
     if not text.startswith('---'):
         return {}
-    
+
     pattern = r'(^-{3}\n([^\n]*\n)+)(?:-{3})'
     compile = re.compile(pattern, re.MULTILINE)
 
@@ -39,5 +39,5 @@ def get_tags(paths):
             metadata = get_metadata(file)
             if 'tags' in metadata:
                 all_tags.extend(metadata['tags'])
-    
+
     return list(set(all_tags))

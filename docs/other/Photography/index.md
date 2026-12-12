@@ -8,6 +8,3 @@ hide:
 {{ photos }}
 </div>
 
-## Tags
-
-<!-- material/tags photography -->
