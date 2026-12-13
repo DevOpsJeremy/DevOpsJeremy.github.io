@@ -13,6 +13,7 @@ pre-docs: install-deps resize-images
 install-deps:
 	pip install .
 
+# Do not include leading or trailing slash /
 TRASH ?= site docs/other/Photography/images-resized __pycache__
 clean:
 	@set -f; \
