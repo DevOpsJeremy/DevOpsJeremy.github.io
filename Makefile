@@ -16,9 +16,5 @@ install-deps:
 TRASH_FILES ?= site docs/other/Photography/images-resized __pycache__
 clean:
 	@for item in $(TRASH_FILES); do \
-		if [ -e "$$item" ]; then \
-			rm -vrf "$$item"; \
-		else \
-			find . -name "$$item" -exec rm -vrf {} + 2>/dev/null || true; \
-		fi \
+		find . -wholename ".*/$$item" -exec rm -vrf {} + 2>/dev/null || true; \
 	done
