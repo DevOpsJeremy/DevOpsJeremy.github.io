@@ -13,10 +13,11 @@ pre-docs: install-deps resize-images
 install-deps:
 	pip install .
 
-# Do not include leading or trailing slash /
-TRASH ?= site docs/other/Photography/images-resized __pycache__
+# Include leading slash for paths relative to cwd
+TRASH ?= site /docs/other/Photography/images-resized __pycache__
 clean:
 	@set -f; \
 	for item in $(TRASH); do \
-		find . -wholename ".*/$$item" -exec rm -vrf {} + 2>/dev/null || true; \
+		if [[ $$item == /* ]]; then NAME=".$$item"; else NAME=".*/$${item}"; fi ; \
+		find . -wholename "$$NAME" -exec rm -vrf {} + 2>/dev/null || true; \
 	done
