@@ -53,14 +53,8 @@ def process_images(docs_dir, site_dir, source_dir_name, target_dir_name, size,
 	base_dir = Path(docs_dir)
 	for source_dir in base_dir.rglob(source_dir_name):
 		content_changed = False
-		target_dir = Path(
-			join(
-				site_dir,
-				relpath(source_dir.parent, docs_dir),
-				target_dir_name
-			)
-		)
-		makedirs(target_dir, exist_ok=True)
+		target_dir = source_dir.parent / target_dir_name
+		target_dir.mkdir(exist_ok=True, parents=True)
 
 		hash_file_path = source_dir / '.resize-hash'
 		existing_hashes = get_existing_hashes(hash_file_path)
@@ -68,7 +62,7 @@ def process_images(docs_dir, site_dir, source_dir_name, target_dir_name, size,
 		for ext in extensions:
 			for file in chain(source_dir.glob(f'*{ext.lower()}'), source_dir.glob(f'*{ext.upper()}')):
 				file_hash = get_file_hash(file)
-				if not enable_cache or file_hash not in existing_hashes:
+				if not enable_cache or not (target_dir / file.name).exists() or file_hash not in existing_hashes:
 					content_changed = True
 					resize_image(file, target_dir, size)
 					if debug:
@@ -84,17 +78,15 @@ def process_images(docs_dir, site_dir, source_dir_name, target_dir_name, size,
 def main():
 	"""Command-line interface for image resizing."""
 	parser = argparse.ArgumentParser(description='Resize images in documentation')
-	parser.add_argument('--docs-dir', required=True, help='Path to documentation source directory')
-	parser.add_argument('--site-dir', required=True, help='Path to documentation build output directory')
-	parser.add_argument('--source-dir', default='assets-large', 
-	                    help='Source subdirectory name containing large images (default: assets-large)')
-	parser.add_argument('--target-dir', default='assets', 
-	                    help='Target subdirectory name for resized images (default: assets)')
-	parser.add_argument('--size', nargs=2, type=int, default=[800, 600], 
-	                    help='Target image dimensions: width height (default: 800 600)')
+	parser.add_argument('--docs-dir', type=Path, default=Path('docs'), help='Path to documentation source directory (default: %(default)s)')
+	parser.add_argument('--site-dir', type=Path, default=Path('site'), help='Path to documentation build output directory (default: %(default)s)')
+	parser.add_argument('--source-dir', help='Source subdirectory containing large images, relative to --docs-dir')
+	parser.add_argument('--target-dir', help='Target subdirectory for resized images, relative to --source-dir')
+	parser.add_argument('--size', nargs=2, type=int, default=[350, 350], 
+	                    help='Target image dimensions: width height (default: %(default)s)')
 	parser.add_argument('--extensions', nargs='+', 
 	                    default=['.jpg', '.jpeg', '.png', '.gif', '.svg'],
-	                    help='Image file extensions to process (default: .jpg .jpeg .png .gif .svg)')
+	                    help='Image file extensions to process (default: %(default)s)')
 	parser.add_argument('--no-cache', action='store_true', 
 	                    help='Disable caching (process all images regardless of hash)')
 	parser.add_argument('--debug', action='store_true', 
