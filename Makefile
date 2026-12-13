@@ -1,7 +1,9 @@
 .PHONY: docs
 
+docs: pre-docs build-docs post-docs
+
 ZENSICAL_BUILD_ARGS ?= --clean
-docs: pre-docs
+build-docs:
 	zensical build $(ZENSICAL_BUILD_ARGS)
 
 RESIZE_IMAGES_SCRIPT ?= ./hooks/resize_images.py
@@ -9,7 +11,8 @@ RESIZE_IMAGES_ARGS ?= --source-dir other/Photography/images --target-dir images-
 resize-images:
 	python $(RESIZE_IMAGES_SCRIPT) $(RESIZE_IMAGES_ARGS)
 
-pre-docs: install-deps resize-images
+post-docs: resize-images
+pre-docs: install-deps
 
 install-deps:
 	pip install .

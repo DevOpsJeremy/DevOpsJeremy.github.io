@@ -53,7 +53,8 @@ def process_images(docs_dir, site_dir, source_dir_name, target_dir_name, size,
 	base_dir = Path(docs_dir)
 	for source_dir in base_dir.rglob(source_dir_name):
 		content_changed = False
-		target_dir = source_dir.parent / target_dir_name
+        #target_dir = source_dir.parent / target_dir_name
+		target_dir = Path(site_dir) / (source_dir.parent.relative_to(base_dir) / target_dir_name)
 		target_dir.mkdir(exist_ok=True, parents=True)
 
 		hash_file_path = source_dir / '.resize-hash'
