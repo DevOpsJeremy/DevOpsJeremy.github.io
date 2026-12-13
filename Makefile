@@ -13,8 +13,8 @@ pre-docs: install-deps resize-images
 install-deps:
 	pip install .
 
-TRASH_FILES ?= site docs/other/Photography/images-resized __pycache__
+TRASH ?= site docs/other/Photography/images-resized __pycache__
 clean:
-	@for item in $(TRASH_FILES); do \
+	@for item in $(TRASH); do \
 		find . -wholename ".*/$$item" -exec rm -vrf {} + 2>/dev/null || true; \
 	done
