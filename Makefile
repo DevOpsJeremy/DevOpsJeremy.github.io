@@ -5,9 +5,10 @@ docs: pre-docs
 	zensical build $(ZENSICAL_BUILD_ARGS)
 
 RESIZE_IMAGES_SCRIPT ?= ./hooks/resize_images.py
-RESIZE_IMAGES_ARGS ?=
+RESIZE_IMAGES_ARGS ?= --source-dir other/Photography/images --target-dir images-resized
 resize-images:
 	python $(RESIZE_IMAGES_SCRIPT) $(RESIZE_IMAGES_ARGS)
+
 pre-docs: install-deps resize-images
 
 install-deps:
