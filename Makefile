@@ -19,5 +19,5 @@ clean:
 	@set -f; \
 	for item in $(TRASH); do \
 		if [[ $$item == /* ]]; then NAME=".$$item"; else NAME=".*/$${item}"; fi ; \
-		find . -wholename "$$NAME" -exec rm -vrf {} + 2>/dev/null || true; \
+		find . -wholename "$$NAME" -exec rm -vrf {} + ; \
 	done
