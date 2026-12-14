@@ -14,3 +14,7 @@ A PowerShell module for sending and receiving signals following the convention o
 
 Ansible collection for managing and deploying [Talos Linux](https://siderolabs.com/talos-linux).
 
+## More
+
+See more projects on my [Github](https://github.com/DevOpsJeremy).
+
