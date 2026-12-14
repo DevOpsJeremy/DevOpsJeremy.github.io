@@ -3,7 +3,8 @@ on:
   push:
     paths: &paths
       - docs/**
-      - mkdocs.yml
+      - zensical.toml
+      - .github/workflows/docs.yml
   pull_request:
     paths: *paths
 permissions:
@@ -24,8 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: pip install -r requirements.txt
-      - run: mkdocs build --clean
+      - run: make
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: site
