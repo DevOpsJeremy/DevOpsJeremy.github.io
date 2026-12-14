@@ -1,2 +1,3 @@
 zensical
 python-dateutil
+pillow
