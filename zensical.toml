@@ -34,7 +34,7 @@ exclude_docs = """
 
 [project.theme]
 custom_dir = "overrides"
-#favicon = "images/favicon.png"
+favicon = "assets/images/favicon.svg"
 language = "en"
 features = [
     "announce.dismiss",
@@ -65,7 +65,7 @@ features = [
     "toc.integrate",
 ]
 
-#logo = "assets/logo.png"
+logo = "assets/images/logo.svg"
 
 #[project.theme.icon]
 #logo = "lucide/smile"

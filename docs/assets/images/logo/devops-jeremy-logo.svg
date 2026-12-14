@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">DevOps Jeremy</title>
+  <desc id="desc">A custom geometric DJ monogram with forward motion lines, in a cyan-to-blue-to-violet gradient, above the DevOps Jeremy wordmark.</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="0" y1="0" x2="1" y2="0.85">
+      <stop offset="0" stop-color="#00D9C8"/>
+      <stop offset="0.52" stop-color="#087FF5"/>
+      <stop offset="1" stop-color="#762BFA"/>
+    </linearGradient>
+    <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00D9C8"/>
+      <stop offset="0.55" stop-color="#1685F5"/>
+      <stop offset="1" stop-color="#762BFA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Transparent background: suitable for light or dark layouts. -->
+  <g transform="translate(0,8)">
+    <!-- Motion cuts -->
+    <g fill="#00D9C8">
+      <rect x="442" y="300" width="78" height="27" rx="13.5"/>
+      <rect x="358" y="349" width="217" height="27" rx="13.5"/>
+      <rect x="478" y="398" width="168" height="27" rx="13.5"/>
+      <rect x="424" y="447" width="48" height="27" rx="13.5"/>
+    </g>
+
+    <!-- Custom D: open counter and forward-cut terminals -->
+    <path fill="url(#markGradient)" d="
+      M548 294
+      H789
+      C867 294 915 341 915 401
+      C915 461 867 508 789 508
+      H588
+      L642 444
+      H786
+      C822 444 844 427 844 401
+      C844 375 822 358 786 358
+      H615
+      C594 358 577 343 566 326
+      Z"/>
+
+    <!-- Custom J: angular top stem and sweeping lower hook -->
+    <path fill="url(#markGradient)" d="
+      M1000 236
+      L1080 184
+      V407
+      C1080 466 1038 508 978 508
+      H864
+      L960 444
+      C985 440 1000 425 1000 401
+      Z"/>
+  </g>
+
+  <g font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="118" letter-spacing="-5">
+    <text x="315" y="704" fill="#111827" font-weight="700">DevOps</text>
+    <text x="840" y="704" fill="url(#nameGradient)" font-weight="400">Jeremy</text>
+  </g>
+</svg>
