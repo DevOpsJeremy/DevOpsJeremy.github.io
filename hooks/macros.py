@@ -18,16 +18,15 @@ class Img:
             self.date = date_val if isinstance(date_val, date) else parser.parse(date_val)
         self.alt = alt if alt is not None else ''
         self.class_name = class_name
-    
+
     def to_url(self, path):
         if self.site_uri:
             return join(self.site_uri, path)
         return path
-    
+
     def to_string(self):
-        return f'<div class="{self.class_name}"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/{self.path}" data-desc-position="bottom"><img class="photo-preview" loading="lazy" src="/{self.path.replace('images', 'images-resized')}" alt="{self.alt}" /></a></div>'
-        return f'<div class="{self.class_name}"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="{self.to_url(self.path)}" data-desc-position="bottom"><img class="photo-preview" loading="lazy" src="{self.to_url(self.path.replace('images', 'images-resized'))}" alt="{self.alt}" /></a></div>'
-    
+        return f'<div class="{self.class_name}"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/{self.path}" data-desc-position="bottom"><img class="photo-preview glightbox-skip" loading="lazy" src="/{self.path.replace('images', 'images-resized')}" alt="{self.alt}" /></a></div>'
+ 
     def __repr__(self):
         return f'{{path: {self.path}, alt: {self.alt}, date: {self.date}}}'
 

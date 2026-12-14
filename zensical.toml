@@ -111,6 +111,7 @@ module_name = "hooks/macros"
 [project.plugins.markdownextradata]
 [project.plugins.git-authors]
 [project.plugins.glightbox]
+skip_classes = ["glightbox-skip"]
 [project.plugins.git-revision-date-localized]
 
 [project.markdown_extensions.abbr]
