@@ -65,7 +65,6 @@ features = [
     "toc.integrate",
 ]
 
-#logo = "assets/logo.png"
 logo = "assets/images/logo.svg"
 
 #[project.theme.icon]
