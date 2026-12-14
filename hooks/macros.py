@@ -55,6 +55,4 @@ def get_photos(site_uri=''):
     return sorted(photos, key=lambda e: e.date, reverse=True)
 
 def define_env(env):
-    photos = ''.join([i.to_string() for i in get_photos(env.conf.get('site_url', ''))])
-    open('/tmp/f', 'w').write(photos)
     env.variables['photos'] = ''.join([i.to_string() for i in get_photos(env.conf.get('site_url', ''))])
